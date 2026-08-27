@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Baloo 2', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-paper: #FDF7FF;
+  --color-ink: #1E1533;
+  --color-ink-muted: #7A6E94;
+  --color-forest: #7C3AED;
+  --color-forest-dark: #5B21B6;
+  --color-clay: #FF6B35;
+  --color-card: #FFFFFF;
+  --color-line: #E9DFFB;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: linear-gradient(135deg, #FDF7FF 0%, #F3E8FF 35%, #FFE8F5 70%, #FFF1E6 100%);
+  background-attachment: fixed;
+  color: var(--color-ink);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+.price-tag {
+  font-family: var(--font-mono);
+}
+
+/* Signature element: a torn/stamped price-tag notch on product cards */
+.tag-notch::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 14px;
+  width: 10px;
+  height: 10px;
+  background: var(--color-paper);
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+  transform: translateY(-50%);
+}
